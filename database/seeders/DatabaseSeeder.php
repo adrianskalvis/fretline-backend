@@ -16,5 +16,9 @@ class DatabaseSeeder extends Seeder
             'password' => 'password',
             'is_admin' => true,
         ]);
+
+        $this->call([
+            SongSeeder::class,
+        ]);
     }
 }
