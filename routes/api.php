@@ -1,5 +1,14 @@
 <?php
 
+use App\Http\Controllers\Api\ArtistController;
+use App\Http\Controllers\Api\GenreController;
+use App\Http\Controllers\Api\SongController;
 use Illuminate\Support\Facades\Route;
 
-// API maršruti sākas ar /api. Tie tiks pievienoti nākamajos soļos.
+// Publisks API tikai lasīšanai. Ne vairāk kā 60 pieprasījumi minūtē no vienas IP adreses.
+Route::middleware('throttle:60,1')->group(function () {
+    Route::get('/songs', [SongController::class, 'index']);
+    Route::get('/songs/{song}', [SongController::class, 'show']);
+    Route::get('/genres', [GenreController::class, 'index']);
+    Route::get('/artists/{artist}', [ArtistController::class, 'show']);
+});
