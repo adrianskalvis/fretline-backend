@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Artist;
+use App\Models\Collection;
 use App\Models\Genre;
 use App\Models\Song;
 use Illuminate\Database\Seeder;
@@ -32,8 +33,9 @@ class SongSeeder extends Seeder
 
         $covers = $this->copyCovers();
 
+        $songs = [];
         foreach ($this->songs() as $i => $data) {
-            Song::create([
+            $songs[$data['title']] = Song::create([
                 ...$data,
                 'artist_id' => $artists[$data['artist_id']]->id,
                 'genre_id' => $genres[$data['genre_id']]->id,
@@ -42,6 +44,10 @@ class SongSeeder extends Seeder
             ]);
         }
 
+        $this->collection('First Songs for Beginners', 'Two or three chords each. Start here.', $covers[0], $songs, ['Oh! Susanna', 'Pūt, vējiņi', 'Jingle Bells', 'Amazing Grace']);
+        $this->collection('Campfire Songs', 'Easy to sing together outside.', $covers[1], $songs, ['House of the Rising Sun', 'Oh! Susanna', 'Scarborough Fair', 'Auld Lang Syne']);
+        $this->collection('Latvian Folk', 'Latviešu tautasdziesmas ģitārai.', $covers[2], $songs, ['Pūt, vējiņi', 'Rīga dimd']);
+        $this->collection('Christmas', 'For the winter evenings.', $covers[5], $songs, ['Silent Night', 'Jingle Bells']);
     }
 
     /** Iekopē SVG vākus public diskā un atgriež to ceļus. */
@@ -57,6 +63,13 @@ class SongSeeder extends Seeder
         return $paths;
     }
 
+    private function collection(string $title, string $description, string $cover, array $songs, array $titles): void
+    {
+        $collection = Collection::create(['title' => $title, 'description' => $description, 'cover' => $cover]);
+        foreach ($titles as $position => $songTitle) {
+            $collection->songs()->attach($songs[$songTitle]->id, ['position' => $position + 1]);
+        }
+    }
 
     private function songs(): array
     {
