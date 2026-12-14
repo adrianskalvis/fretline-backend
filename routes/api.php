@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\ArtistController;
+use App\Http\Controllers\Api\ChordTipController;
 use App\Http\Controllers\Api\CollectionController;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\GenreController;
@@ -19,4 +20,5 @@ Route::middleware('throttle:60,1')->group(function () {
     Route::get('/courses', [CourseController::class, 'index']);
     Route::get('/courses/{course}', [CourseController::class, 'show']);
     Route::get('/lessons/{lesson}', [LessonController::class, 'show']);
+    Route::get('/chord-tips', [ChordTipController::class, 'index']);
 });
