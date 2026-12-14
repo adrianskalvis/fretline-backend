@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             SongSeeder::class,
+            CourseSeeder::class,
         ]);
     }
 }
