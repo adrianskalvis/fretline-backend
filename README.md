@@ -17,20 +17,35 @@ Priekšgalsistēma: https://github.com/adrianskalvis/fretline-frontend
 ```bash
 git clone https://github.com/adrianskalvis/fretline-backend.git
 cd fretline-backend
+composer run setup
+php artisan serve
+```
+
+`composer run setup` izpilda visu pēc kārtas: `composer install`, `.env` izveide, `key:generate`, SQLite datu bāzes fails, `migrate --seed` un `storage:link`.
+
+Tas pats pa vienai komandai:
+
+```bash
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
 php artisan migrate --seed
 php artisan storage:link
 php artisan serve
 ```
 
-Serveris strādā uz `http://127.0.0.1:8000`.
+Serveris strādā uz `http://127.0.0.1:8000`. `php artisan serve` šajā projektā atļauj augšupielādēt līdz 20 MB lielus failus (`app/Console/Commands/ServeCommand.php`), tāpēc audio strādā bez `php.ini` maiņas.
 
 MySQL variantā `.env` failā nomaini `DB_CONNECTION=mysql` un aizpildi `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`.
 
-Lieliem audio failiem `php.ini` iestatījumos palielini `upload_max_filesize` un `post_max_size` līdz `20M`.
+## Faili
+
+| Lauks | Formāti | Lielums |
+|---|---|---|
+| Vāki, foto, nodarbību bildes | JPG, PNG, WebP, GIF | līdz 4 MB |
+| Audio | MP3, M4A, OGG, WAV | līdz 15 MB |
+
+HEIC bildes no iPhone pārlūki neattēlo, tāpēc tās nav atļautas. iPhone tās var saglabāt kā JPG.
 
 ## Administratora panelis
 
