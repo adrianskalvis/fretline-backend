@@ -2,10 +2,10 @@
 
 namespace App\Filament\Resources\Courses\RelationManagers;
 
+use App\Filament\Uploads;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -30,13 +30,8 @@ class LessonsRelationManager extends RelationManager
                 Textarea::make('content')->required()->rows(8)->columnSpanFull(),
                 TextInput::make('video_url')->url()->maxLength(255)->label('YouTube link'),
                 Select::make('song_id')->relationship('song', 'title')->searchable()->preload()->label('Practice song'),
-                FileUpload::make('image')->image()->disk('public')->directory('lessons')->visibility('public')->maxSize(2048),
-                FileUpload::make('audio')
-                    ->disk('public')
-                    ->directory('audio')
-                    ->visibility('public')
-                    ->acceptedFileTypes(['audio/mpeg', 'audio/mp4', 'audio/ogg', 'audio/wav'])
-                    ->maxSize(10240),
+                Uploads::image('image', 'lessons'),
+                Uploads::audio('audio'),
             ]);
     }
 

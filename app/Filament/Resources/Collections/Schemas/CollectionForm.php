@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Collections\Schemas;
 
-use Filament\Forms\Components\FileUpload;
+use App\Filament\Uploads;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -16,7 +16,7 @@ class CollectionForm
             ->components([
                 TextInput::make('title')->required()->maxLength(255),
                 Textarea::make('description')->required()->rows(3),
-                FileUpload::make('cover')->image()->disk('public')->directory('collections')->visibility('public')->maxSize(2048),
+                Uploads::image('cover', 'collections'),
                 Select::make('songs')->relationship('songs', 'title')->multiple()->preload()->searchable(),
             ]);
     }

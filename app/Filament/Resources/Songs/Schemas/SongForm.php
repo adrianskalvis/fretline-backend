@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources\Songs\Schemas;
 
+use App\Filament\Uploads;
 use App\Models\Song;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -55,13 +55,8 @@ class SongForm
                     ->columns(2),
                 Section::make('Media')
                     ->schema([
-                        FileUpload::make('cover')->image()->disk('public')->directory('songs')->visibility('public')->maxSize(2048),
-                        FileUpload::make('audio')
-                            ->disk('public')
-                            ->directory('audio')
-                            ->visibility('public')
-                            ->acceptedFileTypes(['audio/mpeg', 'audio/mp4', 'audio/ogg', 'audio/wav'])
-                            ->maxSize(10240),
+                        Uploads::image('cover', 'songs'),
+                        Uploads::audio('audio'),
                         TextInput::make('youtube_url')->url()->maxLength(255)->label('YouTube link'),
                     ])
                     ->columns(2),
