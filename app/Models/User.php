@@ -30,6 +30,6 @@ class User extends Authenticatable implements FilamentUser
     // Admin panelī drīkst ieiet tikai administrators.
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->is_admin;
+        return (bool) $this->is_admin;
     }
 }
