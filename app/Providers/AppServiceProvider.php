@@ -19,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Livewire pagaidu augšupielādes limits (noklusējumā 12 MB) audio failiem.
+        config(['livewire.temporary_file_upload.rules' => ['required', 'file', 'max:20480']]);
     }
 }
